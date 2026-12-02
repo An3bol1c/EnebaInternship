@@ -13,7 +13,15 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained();
+            $table->string('status')->default('pending');
+            $table->unsignedInteger('total_cents');
+            $table->string('payment_method')->nullable();
+            $table->string('payment_reference')->nullable();
+            $table->timestamp('paid_at')->nullable();
             $table->timestamps();
+
+            $table->index('user_id');
         });
     }
 

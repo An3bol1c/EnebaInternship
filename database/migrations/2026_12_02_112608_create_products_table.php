@@ -13,14 +13,16 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('slug')->unique();
-            $table->string('platform');
-            $table->string('region');
-            $table->unsignedInteger('price'); // centais
-            $table->string('image')->nullable();
+            $table->string('title')->index();
             $table->text('description')->nullable();
+            $table->unsignedInteger('price_cents');
+            $table->unsignedInteger('old_price_cents')->nullable();
+            $table->string('image_url')->nullable();
+            $table->boolean('is_featured')->default(false);
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
+
+            $table->index(['is_featured', 'is_active']);
         });
     }
 

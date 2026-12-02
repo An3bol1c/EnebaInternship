@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('game_keys', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('product_id')->constrained();
+            $table->string('key_code')->unique();
+            $table->string('status')->default('available');
+            $table->foreignId('order_item_id')->nullable()->constrained()->nullOnDelete();
+            $table->timestamp('reserved_until')->nullable();
+            $table->timestamp('sold_at')->nullable();
+            
+            $table->index(['product_id', 'status']);
         });
     }
 
